@@ -1,16 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
-    { "source": "/get.php", "destination": "/lista.m3u" }
-  ],
-  "headers": [
-    {
-      "source": "/(lista.m3u|get.php)",
-      "headers": [
-        { "key": "Content-Type", "value": "audio/x-mpegurl; charset=utf-8" },
-        { "key": "Access-Control-Allow-Origin", "value": "*" },
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
-      ]
-    }
+    { "source": "/get.php", "destination": "/api/get" },
+    { "source": "/lista.m3u", "destination": "/api/get" }
   ]
 }
