@@ -4,7 +4,11 @@ const path = require('path');
 module.exports = (req, res) => {
   const { username = '', password = '' } = req.query || {};
   let clientes = [];
-  try { clientes = JSON.parse(process.env.CLIENTES || '[]'); } catch (e) {}
+  try {
+    let raw = (process.env.CLIENTES || '[]').trim().replace(/^`+|`+$/g, '');
+    if (!raw.startsWith('[')) raw = '[{' + raw + '}]';
+    clientes = JSON.parse(raw);
+  } catch (e) {}
   const c = clientes.find(x => x.usuario === username && x.senha === password);
   const hoje = new Date().toISOString().slice(0, 10);
   if (!c || c.bloqueado || (c.vencimento && c.vencimento < hoje)) {
