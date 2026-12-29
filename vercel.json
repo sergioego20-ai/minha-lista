@@ -1,7 +1,1 @@
-{
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [
-    { "source": "/get.php", "destination": "/api/get" },
-    { "source": "/lista.m3u", "destination": "/api/get" }
-  ]
-}
+{"$schema":"https://openapi.vercel.sh/vercel.json","routes":[{"dest":"/api/get","src":"/get.php"},{"dest":"/api/get","src":"/lista.m3u"},{"handle":"filesystem"}]}
